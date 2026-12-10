@@ -1,51 +1,20 @@
-# Claude Code Public Configuration
+# Claude Code Config
 
-Shareable configuration with CLAUDE.md, custom commands, and utilities.
+My Claude Code setup. This repo is the source of truth: `uninstall.sh` wipes everything, `install.sh` puts back only what lives here.
 
-## Components
+- `CLAUDE.md`: global rules
+- `settings-personal.json`: settings, permissions, hooks, plugins
+- `statusline.sh`: status line (tests: `./statusline-test.sh`)
+- `switch-claude-config.sh`: switch between `personal` and `company` profiles
+- `herdr-config.toml`: [Herdr](https://herdr.dev) config (Herdr, its Claude hook and skill are installed too)
 
-**Core Files:**
-- `CLAUDE.md` - My personal rules for all projects
-- `settings-personal.json` - Personal configuration with local telemetry
-- `statusline.sh` - Context usage status bar with color-coded progress
-- `switch-claude-config.sh` - Profile switcher if you have personal Claude Code licence and company Claude Code licence
-- `herdr-config.toml` - [Herdr](https://herdr.dev) terminal workspace manager used as the Claude Code front-end (theme, sidebar layout, agent-state hooks)
+Plugins: [stepwise-dev](https://github.com/nikeyes/stepwise-dev) and a few from `claude-plugins-official`.
 
-**Plugins:**
-- Stepwise-Dev - Advanced workflow plugin: [https://github.com/nikeyes/stepwise-dev](https://github.com/nikeyes/stepwise-dev)
+## Usage
 
-**Commands:**
-- `nikeyes-understand` - Project structure analysis
-- `nikeyes-security-scan` - Security analysis
-- `nikeyes-refactoring-codebase` - Codebase refactoring
-- `nikeyes-legacy-modernization` - Legacy code modernization
-
-**Skills:**
-- `test-desiderata` - Test quality analysis based on Kent Beck's Test Desiderata. Based on the work of [@eferro](https://github.com/eferro) — thanks for sharing it! Original skill: [https://github.com/eferro/augmentedcode-skills](https://github.com/eferro/augmentedcode-skills)
-
-## Installation
-
-### Requirements
-- GNU cp (`gcp` on macOS, `cp` on Linux) and `jq`
-- `pip` or `npm`, for pyright
-
-The installer also sets up [Herdr](https://herdr.dev/docs/install/) (installed to
-`~/.local/bin/herdr` if missing), copies `herdr-config.toml` to
-`~/.config/herdr/config.toml`, and installs its agent-state hooks for Claude Code
-and Codex. The hooks are versioned and drift behind the binary, so they are
-reinstalled on every run; check them anytime with `herdr integration status`.
-
-Herdr also registers a `SessionStart` hook directly in `~/.claude/settings.json`.
-Because `switch-claude-config.sh` overwrites that file wholesale, it re-runs
-`herdr integration install claude` after switching profiles — that way Herdr stays
-the single source of truth for its own hook instead of the profile files carrying
-a stale copy of it.
-
-### Standalone
-```bash
-./install.sh
-```
+Requires GNU cp (`gcp` on macOS) and `jq`. Run from a regular terminal, not inside Claude Code:
 
 ```bash
-./uninstall.sh
+./uninstall.sh && ./install.sh
+~/.claude/switch-claude-config.sh personal
 ```
