@@ -36,8 +36,10 @@
 - Can I remove anything without losing value?
 
 ## Agent Usage
-- Prefer sub-agents for exploration and research
-- Keep the main context window clean, delegate heavy research
+- Use a sub-agent for wide, independent research whose file contents you won't need afterwards
+  (a sweep across many files or repos). Do lookups you can finish in a few greps or reads yourself,
+  and review or verify your own work yourself: each sub-agent re-reads context and its report has
+  to be read back, so it costs more than it saves on small jobs.
 
 ## Git Operations
 - When working with git operations, always run `git status` and `git branch` first to confirm the current branch, uncommitted changes, and sync state before making any assumptions about the repository state.
